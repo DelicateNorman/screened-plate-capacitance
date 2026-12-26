@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Strict screening comparison at every positive parameter},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}ELECTROSTATICS \quad / \quad SCREENED PLATES}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\capk}{C_\kappa}
+\newcommand{\Gk}{G_\kappa}
+\newcommand{\grad}{\nabla}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ds}{\displaystyle}
+{\sffamily\color{green}RESOLUTION OF PHYSICS COMMONS PROPOSAL 8541\par}
+\bigskip
+{\Huge\bfseries\color{ink}Strict screening comparison at every positive parameter\par}
+\medskip
+Xinglang Zhang (Independent Researcher) \quad and \quad Zhiqing Cui (HKUST)
+
+{\small Equal contributions (50\% each) \quad / \quad 26 December 2026}
+
+\subt{Correction and credit}
+The answer to \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8541}{our question} is yes. We missed an application of Christer Borell's 1984 hitting probability theorem. The \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8541#issuecomment-8093703270}{Physics Commons review} supplied the argument using that theorem, Minkowski averages of rotations and comparison of level sets. The proposal was declined. We detail the passage to a trace constraint and add an explicit strictly positive lower bound for every nondisk.
+
+\subt{Result}
+Let $K$ be a convex compact planar set with interior and perimeter $2\pi$, and $B$ the closed unit disk. At $\kappa>0$ let $u_K$ minimize
+\[
+ E_\kappa(u)=\int_{\R^3} (|\nabla u|^2+\kappa^2 u^2)\dd x
+\]
+over real $H^1$ functions with planar trace one a.e.\ on $K$. Write $\capk(K)$ for the minimum and $\Delta(\kappa)=\capk(B)-\capk(K)$. Then for
+$\delta=\pi-|K|$ and $w=\exp(-\kappa\delta/(12\pi))$,
+\[
+ \boxed{\displaystyle
+ \Delta'(\kappa)\ \ge\
+ \frac{\kappa\delta^2(1-w)^3(1+3w)}{32\capk(B)} .}
+\]
+The planar isoperimetric inequality makes the bound positive unless $K$ is a translated disk. A translation leaves the minimum unchanged.
+
+Strict convexity and the trace theorem give a unique minimizer. Truncation gives $0\le u_K\le1$. Comparing minimizers at two nearby parameters in both directions yields
+\[
+ \Delta'(\kappa)=2\kappa\big(\|u_B\|_2^2-\|u_K\|_2^2\big).
+\]
+Indeed the norms of the minimizers vary continuously. The energies at the reference parameter converge by comparison and boundedness of nearby minimizers in $H^1$. The energy difference equals the energy of the difference by orthogonality on the common affine space.
+
+\page{1 \quad Thickened plates and the trace limit}
+For $h>0$ let $A_h(K)$ be the open $h$-neighborhood in three dimensions of $K\times\{0\}$. First impose $u=1$ throughout $A_h(K)$ and denote the minimizer by $u_{K,h}$. With standard Brownian motion started at $x$ and $T$ the entrance time of $A_h(K)$,
+\[
+ u_{K,h}(x)=\E_x[\exp(-\kappa^2T/2)] ,
+ \qquad \exp(-\infty)=0 .
+\]
+This is the exterior Dirichlet representation for $(\Delta_x-\kappa^2)u=0$ with boundary value one. For detail, the parallel body has regular boundary by its interior tangent balls. The bounded exterior solution with this trace is continuous up to the boundary. Stop the discounted solution at the first boundary hit or time $n$ and let $n\to\infty$, the remaining bounded term being exponentially small. Entry into the open body is immediate from its boundary by the interior cone condition. This proves the representation, including the constant extension inside.
+
+\subt{Convergence in energy}
+We claim $u_{K,h}\to u_K$ in $H^1$. The minimum is at least $\capk(K)$. For the opposite limiting inequality translate so that $0$ is interior to $K$. Dilate $u_K$ by a factor $r>1$ about zero, changing its energy to a quantity tending to $\capk(K)$ as $r\downarrow1$. Its trace is one on $rK$, which contains a neighborhood of $K$. Mollify only in the planar variables with a smooth compactly supported probability kernel of sufficiently small radius. This gives $v$ still having trace one near $K$ and converging in $H^1$ to the dilated function as the radius goes to zero. Its trace $v_0$ belongs to planar $H^1$.
+
+Insert a slab of half-width $h$ by setting
+\[
+ v_h(X,z)= v\big(X,\operatorname{sgn}(z)(|z|-h)_+\big)
+\]
+with the trace used inside. Matching traces give an $H^1$ function, equal to one on $A_h(K)$ for sufficiently small $h$. Its energy is
+\[
+ E_\kappa(v)+2h\int_{\R^2}(|\nabla_X v_0|^2+\kappa^2 v_0^2)\dd X .
+\]
+Let $h$ tend to zero first, then the smoothing radius, then $r-1$. The minima therefore converge, and orthogonality in the trace problem gives the asserted strong convergence. This avoids any regularity assumption on the original rim.
+
+\page{2 \quad Rotation averaging on every slice}
+For open thickened plates use
+\href{https://doi.org/10.24033/asens.1480}{C.\ Borell, Hitting probabilities of killed Brownian motion: a study on geometric regularity, Ann.\ Sci.\ ENS 17 (1984), 451--467}, Theorem 3.1, p.\ 454. Use ambient domains $\R^3$ and constant killing potential $\kappa^2/2$ in both. The interpolated potential is the same. Minkowski interpolation of the two open tubes of radius $h$ gives exactly the tube of radius $h$ about the interpolated plate. Quasi-concavity gives
+\[
+ u_{(1-t)K_0+tK_1,h}((1-t)x_0+t x_1)
+ \ge\min\{u_{K_0,h}(x_0),u_{K_1,h}(x_1)\},\qquad 0<t<1 .
+\]
+To use the endpoint values it suffices to have lower semicontinuity there. Couple by common Brownian increments. Each visit to the interior of an endpoint tube persists at nearby parameters, since the starting point and compact center sets vary continuously in Hausdorff distance. Use the infimum of visit times and Fatou's lemma.
+
+Let $K_N$ be the Minkowski average of $N$ equally spaced planar rotations of $K$. At each fixed height $z$ the planar set where $u_{K_N,h}>\tau$ contains the Minkowski average of the rotated sets where $u_{K,h}>\tau$, by iteration. Thus its planar area is at least as large by Brunn--Minkowski. We take $0<\tau<1$. The level sets are bounded, for instance by comparison with a containing ball.
+
+The support functions of $K_N$ converge uniformly to the circular average of the support function of $K$ by uniform continuity. That average is one by the perimeter formula. Hence $K_N\subset (1+\epsilon)B$ eventually. The representation and inclusion give the same level-area comparison for $(1+\epsilon)B$ in place of $K_N$.
+
+\subt{Removing both regularizations}
+Take $\epsilon\downarrow0$ and $h\downarrow0$. The enlarged disk tube lies between $A_h(B)$ and $A_{h+\epsilon}(B)$, so the fields converge in $L^2$ by Section 1 and monotonicity. For $K$ use Section 1 directly. For either field, layer indicators converge in $L^1(\dd X\,\dd z\,2\tau\dd\tau)$ since the distance of the indicators integrated in $\tau$ is the absolute difference of the squared fields. Thus for a.e.\ $(z,\tau)$,
+\[
+ |\{X:u_B(X,z)>\tau\}|\ \ge\ |\{X:u_K(X,z)>\tau\}| .
+\]
+This proves nonnegativity and allows us to keep just a small range of heights and levels for a strict estimate.
+
+\page{3 \quad A quantitative gap}
+Suppose $\delta>0$ and set $d=\delta/(12\pi)$. We use the following two bounds.
+
+\subt{Upper estimate for the other plate}
+For a.e.\ $(X,z)$,
+\[
+ u_K(X,z)\le\exp(-\kappa\operatorname{dist}(X,K)).
+\]
+Indeed for $X$ exterior choose the supporting line at its nearest point. A vertical half-space bounded by the parallel plane shifted outward by $h$ contains the entire thickened plate. Its discounted hitting probability is $\exp[-\kappa(\operatorname{dist}(X,K)-h)_+]$ by the one-dimensional equation. Pass to the trace limit. For any level $\tau\ge w$ the planar superlevel set is contained up to null sets in the $d$-parallel set of $K$. By the planar Steiner formula its area is at most
+\[
+ |K|+2\pi d+\pi d^2\le |K|+\delta/4 ,
+\]
+since $0<\delta\le\pi$.
+
+\subt{Lower estimate for the disk}
+By integration in the vertical direction and Cauchy--Schwarz,
+\[
+ \int_B|1-u_B(X,z)|^2\dd X\le |z|\capk(B).
+\]
+If $|z|\le z_0=\delta(1-w)^2/(16\capk(B))$ and $w\le\tau\le(1+w)/2$, the portion of $B$ at or below level $\tau$ has area at most
+$4|z|\capk(B)/(1-w)^2\le\delta/4$.
+
+Throughout this rectangle the level-area gap is thus at least $\delta/2$ almost everywhere. Elsewhere it is nonnegative by Section 2. Integrating yields
+\[
+ \|u_B\|_2^2-\|u_K\|_2^2
+ \ge 2z_0\frac{\delta}{2}
+ \left[\left(\frac{1+w}{2}\right)^2-w^2\right]
+ =\frac{\delta^2(1-w)^3(1+3w)}{64\capk(B)}.
+\]
+The derivative formula proves the stated bound.
+
+\subt{Scope and tools}
+The estimate is for convex plates of equal perimeter in the specified linear screening model. No optimality of the numerical coefficient is asserted. OpenAI Codex (gpt-6.3-astra high) assisted with source verification, derivation, checks and writing. We also checked the constants with SymPy. The original note and its finite tests document the earlier partial results.
+\end{document}

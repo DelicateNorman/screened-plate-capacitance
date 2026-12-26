@@ -1,12 +1,14 @@
 # Does screening increase the capacitance advantage of a circular plate?
 
+**Resolved on 26 December 2026.** The capacitance advantage is strictly increasing for every nondisk. The [Physics Commons review](https://github.com/OpenRSI-Foundation/physics-commons/issues/8541#issuecomment-8093703270) identified Borell’s hitting probability theorem and the rotation averaging argument. We missed this application in the original submission. Our [four-page addendum](resolution.pdf) ([source](resolution.tex)) justifies the thin-plate limit and gives a positive lower bound on the derivative at every positive screening parameter. The proposal was declined.
+
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) · equal proposer contributions of 50% each · 26 December 2026
 
 [Fourteen-page paper](proof.pdf) · [Source](proof.tex) · [Audit](audit.md) · [Recorded output](check_output.txt) · [Log](log.md) · [Selected dated excerpts](actions.jsonl)
 
 ![Proven bounds in the area and screening plane](regions.png)
 
-For a convex planar conductor of perimeter 2π in a uniform medium, subtract its unit-potential screened capacitance from that of the unit disk. Does this difference ever decrease as inverse screening length increases? The paper gives a pointwise lower bound on the difference, strict derivative bounds in the two extreme regimes for each nondisk, and a uniform derivative gap above 1/20 for plate areas at most 1/3. The orange region remains to be addressed in this work.
+For a convex planar conductor of perimeter 2π in a uniform medium, subtract its unit-potential screened capacitance from that of the unit disk. Does this difference ever decrease as inverse screening length increases? The paper gives a pointwise lower bound on the difference, strict derivative bounds in the two extreme regimes for each nondisk, and a uniform derivative gap above 1/20 for plate areas at most 1/3. The orange region marks the range left by the original estimates. The resolution covers it.
 
 ## Reproduction
 
