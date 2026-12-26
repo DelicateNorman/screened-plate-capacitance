@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Screened capacitance at fixed perimeter},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}ELECTROSTATICS \quad / \quad SCREENED PLATES}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\capk}{C_\kappa}
+\newcommand{\Gk}{G_\kappa}
+\newcommand{\grad}{\nabla}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ds}{\displaystyle}
+\thispagestyle{plain}
+{\sffamily\color{green}ELECTROSTATICS \quad / \quad QUESTION AND PARTIAL RESULTS}
+\bigskip
+
+{\huge\bfseries\color{ink}Does screening increase the capacitance advantage of a circular plate?\par}
+\medskip
+Xinglang Zhang (Independent Researcher) \quad and \quad Zhiqing Cui (HKUST)
+
+{\small Equal proposer contributions (50\% each) \quad / \quad 26 December 2026}
+
+\subt{The question}
+Let $K$ be a compact convex set with nonempty interior in the plane, of perimeter $2\pi$. Let $B$ be the closed unit disk. Place the zero-thickness conductor at height zero in a uniform medium on both sides. In units of permittivity one, with inverse screening length $\kappa>0$, define
+\begin{equation}\label{problem}
+ \capk(K)=\min\left\{\int_{\R^3} (|\grad u|^2+\kappa^2 u^2)\dd x:
+  u\in H^1(\R^3;\R),\quad u(\cdot,0)=1\text{ a.e. on }K\right\}.
+\end{equation}
+In linear Debye--Hückel theory this is charge per unit potential. The field is free to adjust in the rest of the plane. No equality of areas is required. Corners are allowed.
+
+\textbf{Is $\Delta(\kappa)=\capk(B)-\capk(K)$ nondecreasing in $\kappa$ for every such $K$?}
+The difference is absolute, with lengths and the plate held fixed while screening varies.
+
+\subt{Partial answers for review}
+Write $A=|K|$ and $\delta=\pi-A$. The disk itself gives equality throughout. For every other plate, up to translations, we prove
+\[
+ \Delta(\kappa)\ge 2\kappa\delta,\qquad
+ \Delta'(\kappa)>0\quad\text{if}\quad
+        0<\kappa\le\delta/24\quad\text{or}\quad\kappa\ge 6/\delta.
+\]
+Moreover if $A\le1/3$ we obtain
+\[
+                 \boxed{\quad\Delta'(\kappa)>1/20\quad\text{for all }\kappa>0.\quad}
+\]
+This last result uses a finite interval certificate with two different checks. We also show that any counterexample admits a finite certificate using a polygon and rectangular trial charges.
+
+The bounds leave the sign unresolved for $1/3<A<\pi$ and intermediate screening. Pointwise maximization of the capacitance by the disk does not by itself order the derivatives.
+
+\page{1 \quad Trace problem and total charge}
+Use $X\in\R^2$ for a planar point and $z$ for height. The trace constraint is closed and has smooth compactly supported competitors. The Hilbert space with squared norm given by \eqref{problem} has a unique minimizer $u$. Denote its inner product by $(\cdot,\cdot)_\kappa$. The Euler equation is
+\[
+    (u,w)_\kappa=0\quad\text{if}\quad w(\cdot,0)=0\ \text{a.e. on }K .
+\]
+Truncation gives $0\le u\le1$. The same field minimizes with trace \emph{at least} one by truncating any competitor from above. Testing positive variations now shows that $(-\Delta_x+\kappa^2)u$ is a positive distribution, hence a measure $\sigma$. It is supported on $K\times\{0\}$ by the Euler equation. With a smooth cutoff $\eta$ equal to one near the plate we get
+\[
+ \sigma(K)=(u,\eta)_\kappa=(u,u)_\kappa=\capk(K).
+\]
+Here $\Delta_x$ denotes the three-dimensional Laplacian, distinct from the scalar deficit. We identify a charge on the plate with a planar measure.
+
+\subt{Potential representation}
+The free-space kernel $\Gk(x)=\exp(-\kappa |x|)/(4\pi|x|)$ satisfies
+$(-\Delta_x+\kappa^2)\Gk=\delta_0$ by the radial equation and flux at zero. Fourier transformation gives $u=\Gk*\sigma$. Its energy is
+\[
+ \capk(K)=\iint \Gk(X-Y,0)\dd\sigma(X)\dd\sigma(Y).
+\]
+For detail, the kernel is the integral of $\ee^{-\kappa^2 t}$ times the free heat kernel over $t>0$, by the Fourier multiplier or the Gaussian integral. By positivity and Plancherel the double integral equals
+$(2\pi)^{-3}\int|\widehat\sigma(\xi)|^2/(|\xi|^2+\kappa^2)\dd\xi$
+with Fourier phase $-\mathrm i x\cdot\xi$. This is the squared energy norm of $u$. It also proves positive definiteness for signed measures of finite energy. For the Coulomb kernel use the same argument with screening zero for measures with finite Coulomb energy.
+
+Write $\mu=\sigma/\capk(K)$ and for probability measures use
+\[
+ I_\kappa(\nu)=\iint\frac{\ee^{-\kappa|X-Y|}}{|X-Y|}\dd\nu(X)\dd\nu(Y),\quad
+ X_\kappa(\nu)=\iint\ee^{-\kappa|X-Y|}\dd\nu(X)\dd\nu(Y).
+\]
+Then $I_\kappa(\mu)=4\pi/\capk(K)$. For a trial probability with bounded density supported on $K$, pairing its potential with $u$ gives one by the trace condition. Cauchy--Schwarz gives $\capk(K)\ge4\pi/I_\kappa(\nu)$. This extends to a nonnegative integrable density of finite energy by truncating and normalizing, then taking the limit by monotone convergence.
+
+\page{2 \quad Two ways to differentiate}
+Let $u_\lambda$ be the minimizing field for inverse length $\lambda>0$. The Euler equations tested against $u_\lambda-u_\kappa$ give
+\[
+ \norm{u_\lambda-u_\kappa}_\kappa^2
+    =(\kappa^2-\lambda^2)\int u_\lambda(u_\lambda-u_\kappa).
+\]
+The norms of $u_\lambda$ are locally bounded using a fixed smooth competitor, so the fields are continuous in $H^1$ for positive screening. Using each as a competitor at the other parameter bounds the difference quotient with respect to $\kappa^2$ between the two squared $L^2$ norms. Consequently
+\begin{equation}\label{two}
+ C'_\kappa(K)=2\kappa\int_{\R^3}u^2\dd x
+   =\frac{\capk(K)^2}{4\pi}X_\kappa(\mu)
+   =\frac{4\pi X_\kappa(\mu)}{I_\kappa(\mu)^2}.
+\end{equation}
+Indeed $2\kappa\,\Gk*\Gk=\exp(-\kappa|x|)/(4\pi)$ by differentiating the multiplier with respect to $\kappa$. Both sides are continuous including at the origin since $\Gk\in L^2$. Tonelli's theorem applies to the positive potential. These formulas use no differentiation of the equilibrium charge.
+
+\subt{A two-dimensional formula}
+Write $f(X)=u(X,0)$. In either half-space the planar Fourier transform of $u$ is
+$\widehat f(\xi)\exp(-|z|\sqrt{\kappa^2+|\xi|^2})$, by the homogeneous equation and finite energy. Integration in height and Plancherel yield
+\begin{equation}\label{trace}
+ C'_\kappa(K)=2\int_{\R^2} f(X)(H_\kappa*f)(X)\dd X,\quad
+ H_\kappa(X)=\frac{\kappa\ee^{-\kappa|X|}}{2\pi|X|}.
+\end{equation}
+The multiplier of $H_\kappa$ is $\kappa/\sqrt{\kappa^2+|\xi|^2}$, by integrating the third Fourier variable of $2\kappa\Gk$ to restrict to the plane. The kernel is nonnegative of integral one.
+
+\subt{Scaling}
+For a dilation factor $s>0$, changing variables in \eqref{problem} gives
+$C_\kappa(sK)=s C_{s\kappa}(K)$ and $C'_\kappa(sK)=s^2 C'_{s\kappa}(K)$. Thus perimeter normalization fixes only the length unit. In particular, a negative derivative at a single screening parameter suffices to disprove monotonicity. Conversely a decrease between two parameters forces a negative derivative somewhere by the mean value theorem.
+
+\page{3 \quad Moving the disk field to a convex plate}
+Let $d(X)$ be signed planar distance from the boundary of $K$, negative inside. The inradius is at most one by the area bound. Thus $r=1+d\ge0$. The gradient of $d$ has length one almost everywhere by the distance property, and $d$ is Lipschitz. Let $p(t)$ denote the length of the level $d=t$, taking zero for empty levels. For almost every $t\ge-1$,
+\[
+           p(t)=2\pi(1+t)\quad(t>0),\qquad
+           p(t)\le2\pi(1+t)\quad(t<0).
+\]
+The first equality follows from the planar parallel-body perimeter formula. For $s=-t$ strictly below the inradius the inner set $K_s=\{d\le-s\}$ is convex, and $K_s+sB\subset K$. Monotonicity of perimeter for convex sets and the same formula give $P(K_s)\le2\pi(1-s)$. These facts also follow immediately by integrating widths over angle. The terminal inner level is irrelevant. By coarea
+\[
+             \int_{-1}^0 [2\pi(1+t)-p(t)]\dd t=\pi-A=\delta .
+\]
+
+Let $U(r,z)$ be the disk minimizer, radial in the plane by uniqueness. Transplant it to $V(X,z)=U(1+d(X),z)$. For a smooth radial input the coarea formula gives the exact energy
+\[
+ \int_{-1}^\infty p(t)\,E(1+t)\dd t,\qquad
+ E(r)=\int_\R\left(|U_r|^2+|U_z|^2+\kappa^2 U^2\right)\dd z .
+\]
+The disk energy has weight $2\pi(1+t)$ instead. To pass to $H^1$ approximate by smooth compactly supported functions averaged over planar rotations. The inequality of the weights gives a contraction for differences in the energy norm, and also for planar $L^2$ traces. Thus the transplanted trace is one almost everywhere on $K$, the energy formula passes by convergence, and
+\begin{equation}\label{deficit}
+ \Delta(\kappa)\ge \int_{-1}^0 [2\pi(1+t)-p(t)]E(1+t)\dd t .
+\end{equation}
+
+Almost every column with $0<r<1$ has $U(r,0)=1$. Completing the square for $\partial_z U\pm\kappa U$ on the two half-lines gives $E(r)\ge2\kappa$. Hence $\Delta(\kappa)\ge2\kappa\delta$. This argument uses the full three-dimensional field on both sides, and needs no regularity of the charge at a corner.
+
+\page{4 \quad Weak screening}
+We first give a disk normalization that will be used again. Project the uniform probability on the unit sphere to the plane. Its density on the disk is
+\[
+             \dd\nu(X)=\frac{\dd X}{2\pi\sqrt{1-|X|^2}} .
+\]
+The Coulomb potential with kernel $1/|X-Y|$ of this probability is $\pi/2$ at every $Y\in B$. In polar coordinates centered at $Y$ the radial Jacobian cancels the kernel. Combining each pair of opposite rays gives the integral of $(a^2-s^2)^{-1/2}$ over a chord $[-a,a]$ measured from its midpoint, which is $\pi$. This holds also on the rim except for tangential directions of zero angular measure. Integrating over the half-circle proves the claim.
+
+For any probability on $B$ of finite Coulomb energy, subtraction of $\nu$ and positive definiteness show $I_0\ge\pi/2$. The equilibrium probability at positive screening has finite Coulomb energy because the kernel difference is bounded by $\kappa$. Since $\ee^{-v}\ge1-v$, Section 1 gives
+\[
+                  8\le\capk(B)\le\frac8{1-2\kappa/\pi}
+                    \qquad(0<\kappa<\pi/2).
+\]
+The lower bound uses the same trial probability. In particular this recovers the unscreened disk limit.
+
+\subt{An estimate on vertical columns}
+For $\kappa\le\delta/24\le\pi/24$ take $h=6/\pi$. The positive potential representation gives
+\[
+       U(r,\pm h)\le\frac{\capk(B)\ee^{-\kappa h}}{4\pi h}\le\frac13 .
+\]
+Indeed $(1-2\kappa/\pi)\exp(6\kappa/\pi)\ge1$ on this range by differentiation. On each of the two intervals between zero and these heights apply Cauchy--Schwarz to the derivative. Now $E(r)\ge 2(2/3)^2/h=4\pi/27$ inside the disk almost everywhere. Equation \eqref{deficit} implies
+\[
+                  \Delta(\kappa)\ge\frac{4\pi}{27}\delta .
+\]
+For $\delta>0$ this exceeds $\kappa\capk(B)$ because $8/(24(1-1/12))=4/11<4\pi/27$. Consequently $\capk(K)<\ee^{-\kappa}\capk(B)$.
+In \eqref{two}, the disk has $X_\kappa\ge\ee^{-2\kappa}$ by its diameter while every probability has $X_\kappa\le1$. This proves $\Delta'(\kappa)>0$ throughout the stated weak range.
+
+\page{5 \quad Strong screening and the area term}
+The trace of the minimizer satisfies
+\[
+    1_K\le f\le1,\qquad
+    f(X)\le\exp(-\kappa\,\mathrm{dist}(X,K)).
+\]
+To check the second inequality outside $K$, take a closest point $Y$ and the supporting line through it with normal $(X-Y)/|X-Y|$. In the corresponding three-dimensional exterior half-space the exponential of minus $\kappa$ times the distance to the supporting plane solves the homogeneous equation. On the plane it is one. Compare by the weak maximum principle on intersections with large balls, adding the supremum of $u$ on the spherical portion as a constant supersolution correction. The latter tends to zero by the compact charge representation. Off the plate $u$ is smooth, so the conclusion holds pointwise there.
+
+By \eqref{trace} and $L^2$ contraction,
+\[
+       C'_\kappa(K)\le2\norm{f}_2^2
+       \le 2A+2\int_0^\infty 2\pi(1+s)\ee^{-2\kappa s}\dd s
+       = 2A+\frac{2\pi}{\kappa}+\frac{\pi}{\kappa^2}.
+\]
+For a lower bound substitute $1_K$ for both traces in \eqref{trace} using positivity. The result is twice the average overlap area $|K\cap(K+Y)|$ for random displacement with density $H_\kappa$. For a translation of length $s$, the area lost is bounded by $s$ times the width perpendicular to the translation. This follows by slicing into parallel intervals. The mean width is $P(K)/\pi=2$ and the radial displacement has exponential distribution of rate $\kappa$, independent of direction. Thus
+\[
+          2A-\frac4\kappa\ \le C'_\kappa(K)
+                   \le 2A+\frac{2\pi}{\kappa}+\frac{\pi}{\kappa^2}.
+\]
+These bounds in particular imply $C'_\kappa(K)\to2A$.
+
+\subt{A uniform comparison when the area deficit is known}
+Use the lower estimate on $B$ and upper on $K$ to get
+\begin{equation}\label{large}
+          \Delta'(\kappa)\ge 2\delta-\frac{4+2\pi}{\kappa}
+                                  -\frac{\pi}{\kappa^2}.
+\end{equation}
+For $\delta>0$ and $\kappa\ge6/\delta$ this is positive because
+$4+2\pi+\pi^2/6<12$. For $A\le1/3$ and $\kappa\ge2.2$ the right side is greater than $0.29$. It remains to cover $0<\kappa\le2.2$ in the small-area result. We do so without solving the mixed boundary problem on any particular polygon.
+
+\page{6 \quad An interval bound for a thin plate}
+Assume $A\le1/3$. Let $D$ be the diameter, taken in the first coordinate direction, and $w_0$ the width perpendicular to it. The two triangles from a diameter to extreme points on opposite sides give $Dw_0/2\le A$. The bounding rectangle has length $D$ and width $w_0$. Perimeter monotonicity and the mean width imply
+\[
+             2\le D\le\pi,\qquad \pi\le D+w_0\le D+\frac{2}{3D}.
+\]
+The upper bound on $D$ follows also by splitting the boundary at diameter endpoints. Since $2.9+2/(3\cdot2.9)<\pi$ and the last expression increases on $[2,\pi]$, we have $D>2.9$.
+
+\subt{Exponential kernels on an interval}
+For $t>0$ the kernel $\ee^{-t|s-s'|}$ on a line has Fourier transform $2t/(t^2+\xi^2)$. On $[0,d]$ its potential against
+\[
+        \lambda_{t,d}=\frac{\delta_0+\delta_d+t\,1_{[0,d]}\dd s}{2+td}
+\]
+is constantly $2/(2+td)$ by integration. Thus this probability minimizes the energy on the interval, by positive definiteness and subtraction. For any probability $\mu$ on the rectangle write $Y_t$ for this kernel's energy of its first marginal. If the sides are bounded by $d,w$ respectively,
+\[
+ Y_t\ge\frac{2}{2+td},\qquad
+ Y_t\ge\frac{\kappa}{t}Y_\kappa\quad(t\ge\kappa).
+\]
+The second follows from the Fourier multipliers since
+$t/(t^2+\xi^2)\ge(\kappa/t)\kappa/(\kappa^2+\xi^2)$.
+
+The energy with kernel $\ee^{-t|X-X'|}$ is at least the product-kernel energy with exponent $-t(|X_1-X_1'|+|X_2-X_2'|)$. This in turn is at least $2Y_t/(2+tw)$. Indeed subtract the product of the first marginal with $\lambda_{t,w}$ from $\mu$, after translating the second interval into $[0,w]$. The cross term vanishes by the constant second potential and equality of first marginals. The remainder is nonnegative by positive definiteness of the product kernel.
+
+Integrate in $t$ from $\kappa$ to infinity. This reproduces $I_\kappa(\mu)$ on the Euclidean side by Tonelli. In the lower bound, split at $r\ge\kappa$, using the Fourier comparison on $[\kappa,r]$ and the interval minimum thereafter. With $Y=Y_\kappa$ and $d>w>0$ we obtain
+\begin{equation}\label{projection}
+ I_\kappa(\mu)\ge a+bY,\quad
+ a=\frac{2}{d-w}\log\frac{r+2/w}{r+2/d},\qquad
+ b=\kappa\log\frac{1+2/(\kappa w)}{1+2/(rw)} .
+\end{equation}
+
+\page{7 \quad Upper and lower derivative tests}
+Since $X_\kappa(\mu)\le Y$ and $0\le Y\le1$, equations \eqref{two} and \eqref{projection} give
+\begin{equation}\label{top}
+ C'_\kappa(K)\le \max_{0\le v\le1}\frac{4\pi v}{(a+bv)^2}
+       =\begin{cases}
+          4\pi/(a+b)^2,&a>b,\\
+          \pi/(ab),&a\le b .
+        \end{cases}
+\end{equation}
+This expression decreases in either coefficient, so lower estimates on $a,b$ suffice. We next derive a disk lower estimate on the same scale.
+
+\subt{Distance fluctuations in a disk}
+Let $R=|X-X'|$ for independent samples from any probability on $B$, and write $M=\E R$. We use
+\[
+              M\le m=4/\pi,\qquad
+              \operatorname{Var}R\ge v M^2,\quad v=12/\pi^2-1.
+\]
+For the first bound replace each point independently by a random point on the unit circle with that conditional mean, for example using opposite ends of a diameter. Convexity of distance implies the mean distance cannot decrease. On the circle the uniform law maximizes it, as the Fourier series of $2|\sin(\theta/2)|$ has constant coefficient $4/\pi$ and cosine coefficients $-8/(\pi(4j^2-1))$ for $j\ge1$ by integration. The series is absolutely convergent and each averaged cosine for the angle difference is a squared Fourier modulus.
+
+For the second bound, a real random variable $Z$ with quantile function $Q$ and an independent copy $Z'$ satisfy
+\[
+ \E|Z-Z'|=2\int_0^1(2u-1)(Q(u)-\E Z)\dd u
+                   \le\frac2{\sqrt3}\sqrt{\operatorname{Var}Z},
+\]
+by integrating the difference on the ordered half of the unit square. Apply this to projections onto a uniformly random direction in the plane, then average. The left side averages to $2M/\pi$, while the directional variance averages to $\E R^2/4$. Jensen gives the variance assertion.
+
+For $0<\kappa\le2.2$, a quadratic lower support using the minimum second derivative on $[0,2]$ now gives
+\begin{equation}\label{distance}
+ \E\ee^{-\kappa R}\ge\ee^{-\kappa M}+
+      \frac12\ee^{-2\kappa}\kappa^2 v M^2
+ \ge\ee^{-\kappa m}+\frac12\ee^{-2\kappa}\kappa^2 v m^2.
+\end{equation}
+The last function of the mean decreases up to $m$, since $m<2$ and $\kappa vm<1$. This estimate will be used on the equilibrium probability, which need not be the projected sphere law.
+
+\page{8 \quad Disk trial and finite certificate}
+Use the projected probability $\nu$ of Section 4 as a trial for the disk capacitance. For independent samples from this law let $R_0$ be their distance. In three dimensions the chord length between independent uniform sphere points has density $r/2$ on $[0,2]$, since the cosine of their angle is uniform on $[-1,1]$. Its direction is uniform independently by rotation invariance. Thus for $j\ge0$
+\[
+ M_j=\E R_0^{j-1}=\frac{2^j}{j+1}\int_0^1 (1-u^2)^{(j-1)/2}\dd u .
+\]
+In particular $M_0=\pi/2$. With the integral denoted by $A_{j-1}$, the recursion $A_l=l A_{l-2}/(l+1)$ for $l\ge2$ follows by integration by parts, starting at $A_0=1,A_1=\pi/4$.
+
+On a closed screening interval $[x,y]\subset[0,2.2]$ with $x<y$ use
+\[
+ I_\kappa(\nu)\le I_x(\nu)\le T(x)=
+                \sum_{j=0}^{24} \frac{(-x)^j M_j}{j!}.
+\]
+The last inequality follows from the sign of the Taylor remainder. Equations \eqref{two} and \eqref{distance} with the trial bound of Section 1 yield
+\[
+ C'_\kappa(B)\ge \frac{4\pi}{T(x)^2}\left(\ee^{-ym}
+                 +\tfrac12 v m^2 x^2\ee^{-2y}\right).
+\]
+For $x>0$ we also use $2\pi-4/x$ from Section 5, taking the larger lower bound.
+
+\subt{Reproducing the continuum comparison}
+Divide $[0,2.2]$ into 2200 equal intervals and $[2.9,3.15]$ into 25 equal intervals. For $D\in[l,d]$ use $w=2/(3l)$. Keep $a$ of \eqref{projection} and replace $b$ by
+$x\log((1+2/(yw))/(1+2/(rw)))$, valid since $r\ge y$. Only positive $\kappa$ is needed, including in the first interval. The table lists $1000$ times the right endpoints of successive groups and $100$ times the chosen switch.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ 1000y_{\rm end}&140&240&305&360&410&450&485&530&1000&2200\\
+ 100r&15&30&50&70&100&135&180&240&360&580
+\end{array}
+\]
+At 112 bits \texttt{verify.py} checks that the lower bound minus \eqref{top} exceeds $1/20$ on all 55,000 cells. The smallest calculated lower expression exceeds $0.0797$. With \eqref{large} this proves the asserted bound for every $\kappa>0$.
+
+\page{9 \quad Independent numerical comparisons}
+A second implementation, \texttt{second.py}, uses 224-bit real balls, 4,400 intervals in screening, 16 diameter intervals on $[\pi-1/4,\pi]$ and different switches. It replaces the trial series by
+\[
+ \ee^{-2x}\sum_{j=0}^{32}\frac{x^j}{j!}
+                 \E\left[\frac{(2-R_0)^j}{R_0}\right]
+           +\frac{\pi}{2}\frac{(2x)^{33}}{33!}.
+\]
+This is an upper bound by Taylor's theorem for $\exp(x(2-R_0))$ since the prefactor absorbs the exponential in the remainder. The coefficients are computed by the binomial theorem and the beta integral for the moments on page 9.
+
+On each diameter cell $[l,d]$ the second test improves the part for $t\ge r$. Indeed
+\[
+ (2+tD)(2+tw_0)\le 4+2t\left(d+\frac2{3d}\right)+\frac23t^2,
+\]
+by the product and sum estimates in Section 6. Put $z=2/(3d)$ in this tail only. In the variable $s=1/t$ the lower integral for $a$ is
+\[
+ \int_0^{1/r}\frac{4\dd s}{(2s+d)(2s+z)}
+        =\frac{2}{d-z}\log\frac{d(2/r+z)}{z(2/r+d)} .
+\]
+For the earlier part we keep $w=2/(3l)$. The resulting estimate of \eqref{top} is evaluated as $4\pi/(4ab+(a-b)_+^2)$. The smallest new lower expression exceeds $0.0881$. The two computations share the analytic comparison but differ in truncation, coordinates, partitions and arithmetic precision.
+
+\subt{Further controls}
+The distance $R_0$ has density $(s/2)\operatorname{arcosh}(2/s)$ on $(0,2)$. To see this, condition on the spatial chord length $r$ and integrate the conditional density $s/(r\sqrt{r^2-s^2})$ against $r\dd r/2$ from $s$ to two. The program \texttt{controls.py} integrates this representation numerically to cross-check the first 25 coefficients. It also tries shortened coverage, an inadmissible switch, reversed endpoints, a poor constant switch, an excessive margin and an odd Taylor order. The check of the theorem uses outward arithmetic and no quadrature of this density.
+
+All decimal inequalities in the main comparison are consequences of strict comparisons with rational thresholds. The two reported minima pertain to lower estimates, without a claim of sharpness for the true derivative.
+
+\page{10 \quad A direct test for proposed counterexamples}
+Take any bounded nonnegative planar density $q$ made of finitely many uniform rectangular patches supported inside a plate, with positive total mass. Write
+\[
+ V(X)=\int \frac{\ee^{-\kappa |X-Y|}}{|X-Y|}\,q(Y)\dd Y,\qquad
+ Z=\iint\ee^{-\kappa|X-Y|}q(X)q(Y)\dd X\dd Y .
+\]
+Suppose $0<m_0\le V\le M_0$ everywhere on the plate. Then
+\begin{equation}\label{witness}
+             \frac{4\pi Z}{M_0^2}\le C'_\kappa\le\frac{4\pi Z}{m_0^2}.
+\end{equation}
+Indeed extend $V$ by the same kernel into space. Its full source is $4\pi q$. Both $V$ and the true field $u$ are orthogonal in energy to functions with zero plate trace. The positive parts of $V/M_0-u$ and $u-V/m_0$ have zero plate trace. Testing gives zero squared norm in each case. Thus $V/M_0\le u\le V/m_0$ in space. Now use the volume formula of Section 2 and $2\kappa\int V^2=4\pi Z$. This test does not assume a trial density solves the conductor problem.
+
+\subt{Bounds using boxes}
+On any observation box, the average Coulomb potential of one source rectangle is largest at the point closest in each coordinate to its center and smallest at a coordinatewise farthest point. Indeed integrate an even decreasing function of absolute displacement over a centered interval in one coordinate at a time. One may first truncate the singularity. A signed double primitive for the corner sum of the Coulomb integral is
+\[
+      a\operatorname{arsinh}(b/|a|)+b\operatorname{arsinh}(a/|b|),
+\]
+with value zero on the axes. This follows by integration on a quadrant and odd reflection in each argument. Divide the corner sum by area to obtain the average.
+
+Let $L,U$ enclose that average over observation points and let $d,D$ be the minimum and maximum distances between the two boxes. Lower and upper bounds for the screened average are respectively
+\[
+ \max\{L\ee^{-\kappa D},L-\kappa\},\qquad
+ \min\{U\ee^{-\kappa d},U-\kappa\ee^{-\kappa D}\},
+\]
+since $(1-\ee^{-\kappa s})/s=\int_0^\kappa\ee^{-ts}\dd t$. For $Z$ use the distance bounds between every pair of source boxes. The checker covers both plates, retains boxes that may meet them and uses the scaling rule of Section 2. A strictly negative upper endpoint for the normalized disk derivative minus the polygon derivative would answer the question negatively. Overlap is inconclusive.
+
+\page{11 \quad A finite witness exists for any reversal}
+The upper bound in \eqref{witness} also holds if some of the positive trial charge lies \emph{outside} the plate. Indeed test with $w=(u-V/m_0)_+$, whose plate trace is zero. Then
+\[
+       \|w\|_\kappa^2=(u-V/m_0,w)_\kappa
+                 =-(4\pi/m_0)\int w(X,0)q(X)\dd X\le0 .
+\]
+In this case we use zero for the lower bound. This distinction permits a completeness result for the sign test.
+
+\textbf{Claim.} If the question on page 1 has a negative answer, some finite rational input to \texttt{compare.py} certifies a strictly negative derivative difference.
+
+\subt{Choosing a polygon}
+If $K_1\subset K_2$, the positive part of $u_1-u_2$ has zero trace on both plates because $u_1\le1$. Testing their Euler equations gives $u_1\le u_2$ and thus $C'_\kappa(K_1)\le C'_\kappa(K_2)$. Translate an interior point of $K$ to zero. Rational convex polygons approximating $K$ in Hausdorff distance can be sandwiched between $(1-\epsilon)K$ and $(1+\epsilon)K$ with $\epsilon\to0$, by uniform approximation of support functions and a positive inradius. Perimeters converge by the width formula. The derivative therefore converges by inclusion, scaling and Section 2. The equal-perimeter disks also converge in this sense. By strictness and continuity we may choose a rational polygon without redundant vertices and a positive rational screening parameter before perimeter normalization.
+
+\subt{Approximating the two needed bounds}
+For a lower bound on the polygon derivative take the actual potential of a slightly contracted polygon. Convolve it horizontally with a nonnegative smooth probability kernel of small support so its planar source stays inside the original polygon. The trial field is at most one. For an upper bound on the disk derivative use a slightly enlarged disk with the same smoothing, small enough that the averaged trace is one throughout the original disk. Its source may extend outside. In each case the potential has the form on page 11 with smooth compactly supported density given by the smoothed charge divided by $4\pi$.
+
+For fixed dilation, smoothing tends to the identity in spatial $L^2$. Then take dilations tending to one, using the scaling formula for the derivative. Thus the volume integrals of the squared trial fields times $2\kappa$ approach the respective derivatives. The needed one-sided bounds remain valid with $M_0=1$ for the polygon and $m_0=1$ for the disk.
+
+\page{12 \quad From smooth sources to finite boxes}
+Approximate each smooth density on a common large rectangle by nonnegative rational step heights on small rational rectangles, dropping all zero patches. For the polygon the smoothed source is compactly supported in its interior, so patches can stay inside. The approximation can be uniform, including on the outer edge of the support. The planar potentials converge uniformly on each plate because $1/|X|$ is locally integrable on the plane with a uniform translated integral on bounded sets. The quadratic integrals $Z$ converge by boundedness of their kernel and convergence in $L^1$. Every trial potential is strictly positive on the compact plate. A sufficiently good finite approximation therefore retains the strict comparison.
+
+\subt{Convergence of the enclosures}
+The boxes in a step approximation can be subdivided further at the same densities, with rational patch masses. At a fixed observation point the uncertainty in the exponential factor on each patch is at most $\kappa$ times its diameter. The sum of these errors times the Coulomb averages and masses is bounded by $\kappa$ times the maximum patch diameter times a uniformly bounded Coulomb potential. Likewise the uncertainty of $Z$ tends to zero by the Lipschitz bound on its kernel. These estimates already suffice with just the multiplicative bounds of Section 10.
+
+After fixing sufficiently small source patches, refine the observation mesh. For each patch the Coulomb average is continuous in the observation point, also across its edges by the primitive formula. Hence the spread due to observation-box size tends uniformly to zero on a bounded region. For the disk we retain every mesh box whose minimum distance to zero might be at most the radius. For the polygon discard a box only when all four corners lie strictly outside some one defining half-plane. These rules cover the plate. As the mesh is refined, the retained boxes lie in arbitrarily small neighborhoods of the plate because any contrary sequence would have a limit point strictly violating a defining inequality. Thus the bounds approach the needed extrema to arbitrary tolerance.
+
+Finally, all polygon tests and source coordinates are rational. The disk radius is its matched perimeter divided by $2\pi$. For each finite mesh, increasing real-ball precision resolves every strict exclusion required, and boundary ties may be retained. The min and max operations on the potential estimates converge, and the exact zero-coordinate cases of the primitive are handled separately. Strictness leaves room for all these approximations. This proves the claim.
+
+\subt{What the test does not give}
+There is no uniform bound here on the number of vertices, patches, mesh cells or precision needed. In particular unsuccessful finite searches provide no proof of a positive answer. The small-area theorem uses an entirely different comparison covering a continuum of convex plates.
+\page{13 \quad Physical setting, sources and checks}
+\subt{Scope}
+The energy in \eqref{problem} is the linear screened electrostatic energy at unit potential with the usual factor $1/2$ removed. Both half-spaces contain the same medium. There is no finite conductor thickness, Stern layer, nonlinear response or specified total charge. The absolute capacitance gain and its derivative with respect to inverse screening length are the observables. The fixed-potential disk is a standard limiting geometry for the linearized Poisson--Boltzmann problem \cite{disk}.
+
+The unscreened perimeter comparison is known \cite{flat,riesz}. The general Riesz-capacity theory \cite{cl} varies a power exponent. Here the kernel is exponentially screened. A comparison of the two minimized energies at each fixed screening does not settle the response to changing the screening. The remaining region after our estimates is
+\[
+              1/3<A<\pi,\qquad
+              (\pi-A)/24<\kappa<6/(\pi-A).
+\]
+
+\begin{thebibliography}{9}
+\bibitem{disk} C. \'Alvarez and G. T\'ellez,
+\href{https://arxiv.org/abs/1006.1873v1}{Screening of charged spheroidal colloidal particles}, 2010, the constant-potential disk discussion preceding Eq.~(39).
+\bibitem{flat} C. B. Muratov, M. Novaga and B. Ruffini,
+\href{https://pagine.dm.unipi.it/muratov/conductdrop2.pdf}{On Equilibrium Shape of Charged Flat Drops}, Corollary 2.3.
+\bibitem{riesz} S. Luo and B. Shi,
+\href{https://arxiv.org/abs/2612.16693v1}{On minima of conducting Riesz drops in higher dimensions}, 2026, Proposition 2.1.
+\bibitem{cl} C. Clark and R. S. Laugesen,
+\href{https://arxiv.org/abs/2611.19258v2}{Brunn--Minkowski inequalities for Riesz capacity in all dimensions}, 2026, introduction.
+\end{thebibliography}
+
+\subt{Reproduction}
+Run \texttt{sh run.sh} in the repository root. The main interval test requires Python with python-flint 0.9.0 and assertions enabled. The additional diagnostics use mpmath 1.3.0. The guide describes the separate plate comparison program and sample input. The analytical inequalities require mathematical review.
+
+Xinglang Zhang and Zhiqing Cui contributed equally, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with formulation, research, proof development, computations and writing. Original text and data CC BY 4.0. Original code Apache-2.0.
+\end{document}

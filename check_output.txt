@@ -1,0 +1,25 @@
+verify.py
+0 140 switch 15 floor in millionths 751363
+140 240 switch 30 floor in millionths 416823
+240 305 switch 50 floor in millionths 246825
+305 360 switch 70 floor in millionths 135661
+360 410 switch 100 floor in millionths 87504
+410 450 switch 135 floor in millionths 85733
+450 485 switch 180 floor in millionths 85406
+485 530 switch 240 floor in millionths 118335
+530 1000 switch 360 floor in millionths 195212
+1000 2200 switch 580 floor in millionths 79780
+compact and large-screening margins [0.079780763228330500985147786919 +/- 1.03e-31] [0.29325410964827446156062954829950 +/- 9.49e-33]
+second.py
+second grid of 70400 cells, minimum [0.0881705992433533690926918499033183054190403294604048750291986545 +/- 6.52e-65]
+compare.py
+normalized k [0.0477480744769995 +/- 1.97e-17] gap lower expression [0.976306756208651 +/- 3.75e-16] upper expression [28.4760257539915 +/- 2.84e-14]
+positive derivative certified
+controls.py
+eleven input corruptions rejected and false reversal not certified
+one-sided handling of external disk charges checked
+rescaling and charge mass invariance within 1e-30
+0 140 switch 15 floor in millionths 751363
+six invalid or insufficient numerical proofs rejected
+three singular Coulomb averages by polar sectors
+all 25 moment coefficients by direct integration
